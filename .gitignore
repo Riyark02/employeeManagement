@@ -1,0 +1,24 @@
+
+# WordPress configuration
+wp-config.php
+
+# WordPress uploads
+wp-content/uploads/
+
+# Cache
+wp-content/cache/
+
+# Debug logs
+wp-content/debug.log
+
+# Environment files
+.env
+.env.*
+
+# Operating system files
+.DS_Store
+Thumbs.db
+
+# IDE settings
+.vscode/
+.idea/
