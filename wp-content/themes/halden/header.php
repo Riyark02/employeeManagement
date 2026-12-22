@@ -3,7 +3,7 @@
 
 <head>
     <meta charset="<?php bloginfo('charset'); ?>">
-    <meta name="viewport"content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
     <title>Halden — Sound Studio</title>
 
@@ -31,16 +31,28 @@
         <main class="view view--dark" data-view="home">
             <div class="view__inner">
                 <header class="nav">
-                    <a class="nav__logo" href="#/" data-link>
+                    <a class="nav__logo" href="<?php echo esc_url(home_url('/')); ?>" data-link>
                         Halden<sup>®</sup>
                     </a>
 
-                    <nav class="nav__links">
+                    <!-- <nav class="nav__links">
                         <a href="#/" data-link class="is-current">Work<sup>01</sup></a>
                         <a href="#/">Studio<sup>02</sup></a>
                         <a href="#/">Listening<sup>03</sup></a>
                         <a href="#/">Contact<sup>04</sup></a>
+                    </nav> -->
+                    <nav class="nav__links">
+                        <?php
+                        wp_nav_menu(
+                            array(
+                                'theme_location' => 'primary-menu',
+                                'container'      => false,
+                                'menu_class'     => '',
+                                'fallback_cb'    => false,
+                            )
+                        );
+                        ?>
                     </nav>
 
-                    <a class="nav__cta" href="#/">Book a session</a>
+                    <a class="nav__cta" href="javascript:void(0)">Book a session</a>
                 </header>

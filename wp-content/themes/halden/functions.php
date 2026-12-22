@@ -36,3 +36,14 @@ function halden_enqueue_assets()
 }
 
 add_action('wp_enqueue_scripts', 'halden_enqueue_assets');
+
+// Register Menu
+function halden_register_menu() {
+
+    register_nav_menus(array(
+        'primary-menu' => __('Primary Menu', 'halden'),
+    ));
+
+}
+
+add_action('after_setup_theme', 'halden_register_menu');

@@ -458,3 +458,22 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
     color: #fff;
     text-decoration: none !important;
 }
+#menu-primary-menu{
+  display: flex;
+  gap: 30px;
+  list-style: none;
+}
+.nav__links #menu-primary-menu li::after {
+  content: "";
+  position: absolute;
+  left: 0; right: 0; bottom: -4px;
+  height: 1px;
+  background: currentColor;
+  transform: scaleX(0);
+  transform-origin: right;
+  transition: transform 0.5s var(--ease-out);
+}
+.nav__links li:hover::after, .nav__links a[aria-current="page"]::after {
+    transform: scaleX(1);
+    transform-origin: left;
+}
