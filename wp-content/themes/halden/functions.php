@@ -3,10 +3,10 @@
 function halden_enqueue_assets()
 {
     // Bootstrap CSS
-    wp_enqueue_style(
-        'bootstrap',
-        get_template_directory_uri() . '/assets/bootstrap/css/bootstrap.min.css'
-    );
+    // wp_enqueue_style(
+    //     'bootstrap',
+    //     get_template_directory_uri() . '/assets/bootstrap/css/bootstrap.min.css'
+    // );
 
     // Main Theme CSS
     wp_enqueue_style(
@@ -17,13 +17,13 @@ function halden_enqueue_assets()
     );
 
     // Bootstrap JS
-    wp_enqueue_script(
-        'bootstrap',
-        get_template_directory_uri() . '/assets/bootstrap/js/bootstrap.bundle.min.js',
-        array(),
-        '5.3.3',
-        true
-    );
+    // wp_enqueue_script(
+    //     'bootstrap',
+    //     get_template_directory_uri() . '/assets/bootstrap/js/bootstrap.bundle.min.js',
+    //     array(),
+    //     '5.3.3',
+    //     true
+    // );
 
     // Custom JS
     wp_enqueue_script(
