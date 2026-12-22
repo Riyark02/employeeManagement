@@ -12,6 +12,9 @@ class Employee_Fields
         add_action('init', [$this, 'register_department_taxonomy']);
         add_action('add_meta_boxes', [$this, 'add_employee_meta_box']);
         add_action('save_post_employee', [$this, 'save_employee_fields']);
+
+        add_filter('manage_employee_posts_columns', [$this, 'add_employee_columns']);
+        add_action('manage_employee_posts_custom_column', [$this, 'display_employee_columns'], 10, 2);
     }
 
     public function register_department_taxonomy()
@@ -161,6 +164,51 @@ class Employee_Fields
         foreach ($fields as $field => $meta_key) {
 
             update_post_meta($post_id, $meta_key, $data[$field]);
+        }
+    }
+
+    // remaining columns names
+    public function add_employee_columns($columns)
+    {
+        $date = $columns['date'];
+        unset($columns['date']);
+
+        $columns['employee_email'] = 'Email';
+        $columns['employee_phone'] = 'Phone';
+        $columns['employee_designation'] = 'Designation';
+        $columns['employee_joining_date'] = 'Joining Date';
+        $columns['date'] = $date;
+
+        return $columns;
+    }
+
+    // displaying the columns values
+    public function display_employee_columns($column, $post_id)
+    {
+        switch ($column) {
+            case 'employee_email':
+                echo esc_html(get_post_meta($post_id, '_employee_email', true));
+                break;
+
+            case 'employee_phone':
+                echo esc_html(get_post_meta($post_id, '_employee_phone', true));
+                break;
+
+            case 'employee_designation':
+                echo esc_html(get_post_meta($post_id, '_employee_designation', true));
+                break;
+
+            case 'employee_joining_date':
+                echo esc_html(get_post_meta($post_id, '_employee_joining_date', true));
+                break;
+
+            case 'employee_department':
+                $departments = get_the_terms($post_id, 'employee_department');
+
+                if ($departments && !is_wp_error($departments)) {
+                    echo esc_html(implode(', ', wp_list_pluck($departments, 'name')));
+                }
+                break;
         }
     }
 }
