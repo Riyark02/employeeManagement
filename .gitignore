@@ -22,3 +22,8 @@ Thumbs.db
 # IDE settings
 .vscode/
 .idea/
+
+# WordPress plugins
+wp-content/plugins/advanced-custom-fields*/
+
+wp-content/upgrade/

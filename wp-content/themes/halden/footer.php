@@ -16,10 +16,10 @@
         <span class="cursor__label">Open</span>
     </div>
 
-    <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
-
-    <script src="<?php echo get_template_directory_uri(); ?>/html-design/js/main.js"></script>
-    <script src="<?php echo get_template_directory_uri(); ?>/html-design/js/project.js"></script>
+    <?php if (is_front_page()) : ?>
+        <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+    <?php endif; ?>
+    <script src="<?php echo esc_url(get_template_directory_uri()); ?>/html-design/js/main.js"></script>
     </body>
 
     </html>

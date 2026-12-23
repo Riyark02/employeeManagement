@@ -28,7 +28,7 @@
 
     <div id="app">
         <!-- Header -->
-        <main class="view view--dark" data-view="home">
+        <main class="view <?php echo is_front_page() ? 'view--dark' : 'view--light'; ?>" data-view="<?php echo is_front_page() ? 'home' : 'project'; ?>">
             <div class="view__inner">
                 <header class="nav">
                     <a class="nav__logo" href="<?php echo esc_url(home_url('/')); ?>" data-link>

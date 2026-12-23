@@ -33,9 +33,7 @@ function updateProgress(swiper) {
   }
 
   if (bar) {
-    const progress = total > 1
-      ? (swiper.realIndex + 1) / total
-      : 1;
+    const progress = total > 1 ? (swiper.realIndex + 1) / total : 1;
 
     bar.style.transform = `scaleX(${progress})`;
   }
@@ -49,13 +47,13 @@ document.querySelector("[data-prev]")?.addEventListener("click", () => {
 document.querySelector("[data-next]")?.addEventListener("click", () => {
   projectSwiper.slideNext();
 });
+document.addEventListener("DOMContentLoaded", function () {
+  const cursor = document.querySelector(".cursor");
 
-// custom cursor
-const cursor = document.querySelector(".cursor");
+  if (!cursor) return;
 
-if (cursor) {
-  let cx = innerWidth / 2;
-  let cy = innerHeight / 2;
+  let cx = window.innerWidth / 2;
+  let cy = window.innerHeight / 2;
   let tx = cx;
   let ty = cy;
 
@@ -84,4 +82,4 @@ if (cursor) {
   }
 
   cursorAnimation();
-}
+});
