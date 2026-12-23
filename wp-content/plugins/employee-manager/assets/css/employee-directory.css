@@ -32,3 +32,23 @@
 .page-id-66 .wp-container-core-group-is-layout-9d798a05{
     display: none;
 }
+
+.employee-filters {
+    display: flex;
+    gap: 15px;
+    margin-bottom: 25px;
+}
+
+.employee-filters input,
+.employee-filters select {
+    padding: 12px;
+    border: 1px solid #ddd;
+    border-radius: 5px;
+    width: 100%;
+}
+
+@media (max-width: 600px) {
+    .employee-filters {
+        flex-direction: column;
+    }
+}
